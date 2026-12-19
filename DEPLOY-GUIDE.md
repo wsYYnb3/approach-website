@@ -15,45 +15,20 @@ Written 2026-12-19. The DNS facts below were read from public DNS records on tha
 
 ---
 
-## Part 1: Put the code on GitHub (about 10 min)
+## Parts 1-2: GitHub side (already done on 2026-12-19)
 
-- [ ] **1.1** Create a free account at <https://github.com> (skip if you have one).
-- [ ] **1.2** Upload this folder as a **new, Public repository** named `approach-website`. Public is required: free GitHub Pages only works for public repositories (see Caveats). Pick one method:
-
-**Method A: GitHub Desktop (easiest)**
-1. Install <https://desktop.github.com> and sign in.
-2. *File > Add local repository* > choose this folder. When it says "not a Git repository", click **create a repository**, keep the name `approach-website`, click **Create repository**.
-3. Click **Commit to main**, then **Publish repository**. **Untick** "Keep this code private". Click **Publish**.
-
-**Method B: Command line** (Git and the GitHub CLI `gh` are already installed on this PC)
-```powershell
-cd "C:\Users\36706\Documents\work\Approach_website\approach-website-github"
-gh auth login
-git init -b main
-git add .
-git commit -m "Initial import of Approach website"
-gh repo create approach-website --public --source . --push
-```
-If `git commit` says "Please tell me who you are", run `git config --global user.name "Your Name"` and `git config --global user.email "you@example.com"` (your own values), then repeat the commit.
-
-> Don't drag-and-drop this folder into the GitHub web page: it can't create the hidden `.github` folder that does the publishing.
-
-- [ ] **1.3** On github.com, check the repo shows `.github/workflows/deploy.yml`, `scripts/`, `src/`, `package.json`.
-
-## Part 2: Turn on GitHub Pages (about 5 min)
-
-- [ ] **2.1** Repo > **Settings** > **Pages** > *Build and deployment* > **Source = GitHub Actions**.
-- [ ] **2.2** Repo > **Actions** tab. The first run, started by your upload, may show a red X because Pages wasn't enabled yet. That is normal: open it and click **Re-run all jobs**.
-- [ ] **2.3** Wait for two green checks (*build*, *deploy*; about 2 minutes).
-
-> Ignore `wsYYnb3.github.io/approach-website`. It looks blank because the site is built to live at the root of a domain. Use the dry run below.
+- Repo: <https://github.com/wsYYnb3/approach-website> (public; free GitHub Pages requires that).
+- Pages is switched on with **Source = GitHub Actions**. The workflow in `.github/workflows/deploy.yml` builds and publishes the site on every push to `main` (about 1 minute). The first deploy succeeded.
+- The custom domain `preview.approach.live` is already claimed in GitHub (Settings > Pages), so nobody else can point it at their own site.
+- Tested directly on GitHub's servers: every page answers 200, and an unknown address answers 404 with the site's own "Not found" page.
+- Ignore `wsyynb3.github.io/approach-website`: it now redirects to the custom domain, which doesn't resolve until Part 3.
 
 ## Part 3: Dry run on preview.approach.live (recommended, about 15 min)
 
 `approach.live` is serving visitors today, so test the new site on a spare address first. Adding one extra record cannot affect mail.
 
-- [ ] **3.1 GoDaddy:** My Products > Domains > `approach.live` > **DNS** > **DNS Records** > **Add New Record**: Type `CNAME`, Name `preview`, Value `wsYYnb3.github.io`, TTL default > Save.
-- [ ] **3.2 GitHub:** repo > Settings > Pages > **Custom domain** = `preview.approach.live` > Save. When the DNS check turns green (minutes), tick **Enforce HTTPS** (the certificate can take up to ~1 hour).
+- [ ] **3.1 GoDaddy:** My Products > Domains > `approach.live` > **DNS** > **DNS Records** > **Add New Record**: Type `CNAME`, Name `preview`, Value `wsyynb3.github.io`, TTL default > Save.
+- [ ] **3.2 GitHub:** repo > Settings > Pages. Within minutes the DNS check turns green. Then tick **Enforce HTTPS** (the certificate can take up to about an hour).
 - [ ] **3.3 Test `https://preview.approach.live`:**
   - Home page loads. Reload on `/investors`, `/showcase`, `/legal/privacy`, `/child-safety`, `/delete-account`, `/support` (all must load, not show a GitHub 404).
   - Send a message through the footer **Support** form. It must arrive in your Outlook inbox. This proves the backend and the mail path.
@@ -76,7 +51,7 @@ If `git commit` says "Please tell me who you are", run `git config --global user
 | A | `@` | `185.199.109.153` |
 | A | `@` | `185.199.110.153` |
 | A | `@` | `185.199.111.153` |
-| CNAME | `www` | `wsYYnb3.github.io` |
+| CNAME | `www` | `wsyynb3.github.io` |
 
   Optional IPv6, four more `AAAA` records on `@`: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`.
 - [ ] **4.5** Delete the `preview` CNAME from 3.1 (it no longer works once the domain moved).
@@ -90,7 +65,7 @@ Heads-up: for anywhere from a few minutes to about an hour, some visitors still 
 ```powershell
 nslookup approach.live 8.8.8.8                # four 185.199.x.153 addresses = site moved
 nslookup -type=MX approach.live 8.8.8.8       # must still say approach-live.mail.protection.outlook.com
-nslookup www.approach.live 8.8.8.8            # wsYYnb3.github.io
+nslookup www.approach.live 8.8.8.8            # wsyynb3.github.io
 ```
 - [ ] **5.2 Check mail:** send an email to `info@approach.live` from another account (e.g. Gmail) and confirm it arrives; send one out from Outlook and confirm it is received. Re-run the Support form test from 3.3 on `https://approach.live`.
 
@@ -124,11 +99,11 @@ Also: never let the GoDaddy Microsoft 365 plan or the `approach.live` registrati
 
 Change files, commit, push to `main`; GitHub rebuilds and publishes in about 2 minutes (repo > Actions). If you add a page route in `src/App.tsx`, add it to `ROUTES` in `scripts/pages-fallback.mjs` too.
 
-Your README says the Lovable project already syncs with a GitHub repo. To keep editing in Lovable and have it auto-publish to `approach.live`, copy just `.github/workflows/deploy.yml` and `scripts/pages-fallback.mjs` into *that* repo (it must also be public for free Pages) and do Parts 2-4 there.
+Your README says the Lovable project already syncs with a GitHub repo. To keep editing in Lovable and have it auto-publish to `approach.live`, copy just `.github/workflows/deploy.yml` and `scripts/pages-fallback.mjs` into *that* repo (it must also be public for free Pages) and repeat the Pages setup there.
 
 ## Caveats
 
-- **Public repo = public code.** The database layout (`supabase/migrations`) and email function code become viewable. There are no passwords in it; the only keys are the Supabase *publishable* URL/key in `.env`, which already ship inside the live site's JavaScript. For a private repo use a paid GitHub plan, or Cloudflare Pages / Netlify (free, can build from a private repo).
-- **`package-lock.json` was regenerated.** The original was out of date (Lovable builds with bun, so npm's lockfile was never kept in sync) and GitHub's install step would have failed on it. Library versions may differ slightly from Lovable's within the ranges in `package.json`. A clean install, the build and the app's 10 tests all passed before you got this folder, but compare the live site with the old one once.
+- **Public repo = public code.** The database layout (`supabase/migrations`) and email function code are viewable. There are no passwords in it; the only keys are the Supabase *publishable* URL/key in `.env`, which already ship inside the live site's JavaScript. For a private repo use a paid GitHub plan, or Cloudflare Pages / Netlify (free, can build from a private repo).
+- **`package-lock.json` was regenerated.** The original was out of date (Lovable builds with bun, so npm's lockfile was never kept in sync) and GitHub's install step would have failed on it. Library versions may differ slightly from Lovable's within the ranges in `package.json`. A clean install, the build and the app's 10 tests passed locally, and the build and deploy passed on GitHub's servers, but compare the live site with the old one once.
 - **Left unchanged on purpose:** the Open Graph preview image (hosted on Lovable's storage) and the "Get Approach" buttons (they go to the separate app at `myapproach.lovable.app`).
-- **Not copied into this folder:** `node_modules`, `dist`, the bun lockfiles, `.lovable/` (Lovable's internal planning notes) and `roadmap.md`. Your original folder is untouched.
+- **Not copied into this repo:** `node_modules`, `dist`, the bun lockfiles, `.lovable/` (Lovable's internal planning notes) and `roadmap.md`. Your original folder is untouched.
