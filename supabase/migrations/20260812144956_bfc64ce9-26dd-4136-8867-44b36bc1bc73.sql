@@ -1,0 +1,1 @@
+DELETE FROM public.investor_leads WHERE email = 'test@example.com';
