@@ -37,8 +37,6 @@ import {
 import Autoplay from "embla-carousel-autoplay";
 import { useRef, useState, useCallback } from "react";
 import approachLogo from "@/assets/approach-logo.jpg";
-import thankYouHashem from "@/assets/thank-you-hashem.png.asset.json";
-import founderMessageVideo from "@/assets/founder-message-356-5.mp4.asset.json";
 import ParallaxBand from "@/components/ParallaxBand";
 import VideoIntroOverlay from "@/components/VideoIntroOverlay";
 
@@ -215,7 +213,7 @@ const InvestorsPage = () => {
             <div className="liquid-glass rounded-3xl p-3 sm:p-4">
               <div className="relative rounded-2xl overflow-hidden aspect-video">
                 <video
-                  src={founderMessageVideo.url}
+                  src="/media/founder-message.mp4"
                   className="w-full h-full object-contain rounded-2xl bg-black"
                   controls
                   playsInline
@@ -814,7 +812,7 @@ const InvestorsPage = () => {
             <div className="relative rounded-2xl overflow-hidden aspect-video">
               <video
                 ref={founderVideoRef}
-                src={founderMessageVideo.url}
+                src="/media/founder-message.mp4"
                 className="w-full h-full object-contain rounded-2xl bg-black"
                 controls
                 playsInline
@@ -850,7 +848,7 @@ const InvestorsPage = () => {
             transition={{ duration: 0.5 }}
           >
             <motion.img
-              src={thankYouHashem.url}
+              src="/media/thank-you-hashem.png"
               alt="Thank You Hashem"
               className="w-80 h-80 object-contain"
               initial={{ scale: 0.8, opacity: 0 }}
