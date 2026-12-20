@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Check } from "lucide-react";
+import { APP_URL } from "@/lib/company";
 
 const tiers = [
   {
@@ -88,6 +89,7 @@ const Pricing = () => {
               </ul>
 
               <Button
+                asChild
                 className={`w-full rounded-full ${
                   tier.gold
                     ? "bg-premium-gold text-accent-foreground hover:bg-premium-gold/90"
@@ -96,7 +98,7 @@ const Pricing = () => {
                     : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
                 } hover:scale-[1.02] transition-all duration-300`}
               >
-                Get {tier.name}
+                <a href={APP_URL} target="_blank" rel="noopener noreferrer">Get {tier.name}</a>
               </Button>
             </motion.div>
           ))}

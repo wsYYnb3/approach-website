@@ -9,6 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import { SUPPORT_LIMITS, supportFormSchema } from "@/lib/support-validation";
 import type { SupportFormValues } from "@/lib/support-validation";
+import { EMAIL } from "@/lib/company";
 
 const emptyForm: SupportFormValues & { website: string } = {
   name: "",
@@ -31,7 +32,7 @@ const serverErrorMessage = async (error: unknown) => {
       }
     }
   }
-  return "We couldn't send your message. Please try again or email info@approach.live directly.";
+  return `We couldn't send your message. Please try again or email ${EMAIL} directly.`;
 };
 
 const SupportDialog = () => {
@@ -86,7 +87,7 @@ const SupportDialog = () => {
       if (error) throw error;
       if (!data?.success) {
         setSubmissionState("error");
-        setFormError("We couldn't confirm your request. Please try again or email info@approach.live directly.");
+        setFormError(`We couldn't confirm your request. Please try again or email ${EMAIL} directly.`);
         return;
       }
 

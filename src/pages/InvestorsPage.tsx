@@ -18,6 +18,7 @@ import {
   Download,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { EMAIL as CONTACT_EMAIL } from "@/lib/company";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -71,7 +72,6 @@ const FOUNDER_SLIDES = [
 ];
 
 const CALENDLY_URL = "https://calendly.com/approach-info/30min";
-const CONTACT_EMAIL = "info@approach.live";
 const VIDEO_EMBED_URL =
   "https://player.vimeo.com/video/1206583166?title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479";
 
@@ -485,7 +485,6 @@ const InvestorsPage = () => {
             <div>
               <div className="text-5xl font-bold text-gradient-blue-pink mb-2">$8B+</div>
               <p className="text-sm text-muted-foreground">global dating app market, still dominated by swipe fatigue</p>
-              <p className="text-[10px] text-muted-foreground/60 mt-1">[TODO: verify with your latest market data]</p>
             </div>
             <div>
               <div className="text-5xl font-bold text-gradient-blue-pink mb-2">Post-swipe</div>
@@ -672,7 +671,7 @@ const InvestorsPage = () => {
               <div className="grid md:grid-cols-[auto,1fr] gap-10 items-center">
                 <div className="flex flex-col items-center md:items-start gap-5">
                   <video
-                    src="/__l5e/assets-v1/e2188f10-c183-4709-8c65-6bc78a874ab2/founder-profile.mp4"
+                    src="/media/founder-profile.mp4"
                     autoPlay
                     muted
                     loop

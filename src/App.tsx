@@ -5,7 +5,6 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Index from "./pages/Index.tsx";
 import NotFound from "./pages/NotFound.tsx";
-import ShowcasePage from "./pages/ShowcasePage.tsx";
 import InvestorsPage from "./pages/InvestorsPage.tsx";
 import AdminLeads from "./pages/AdminLeads.tsx";
 import Unsubscribe from "./pages/Unsubscribe.tsx";
@@ -21,7 +20,6 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
-          <Route path="/showcase" element={<ShowcasePage />} />
           <Route path="/investors" element={<InvestorsPage />} />
           <Route path="/admin" element={<AdminLeads />} />
           <Route path="/unsubscribe" element={<Unsubscribe />} />

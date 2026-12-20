@@ -6,7 +6,6 @@ import HowItWorks from "@/components/HowItWorks";
 import AIMatchmaker from "@/components/AIMatchmaker";
 import Safety from "@/components/Safety";
 import Gallery from "@/components/Gallery";
-import SocialProof from "@/components/SocialProof";
 import Pricing from "@/components/Pricing";
 import FinalCTA from "@/components/FinalCTA";
 import Footer from "@/components/Footer";
@@ -35,7 +34,6 @@ const Index = () => {
       <AIMatchmaker />
       <Safety />
       <Gallery />
-      <SocialProof />
       <Pricing />
       <FinalCTA />
       <Footer />

@@ -6,7 +6,6 @@
 import { copyFileSync, existsSync, mkdirSync } from "node:fs";
 
 const ROUTES = [
-  "showcase",
   "investors",
   "admin",
   "unsubscribe",

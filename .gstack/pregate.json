@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "src/**": [
+      "src/test/example.test.ts",
+      "src/test/footer.test.tsx",
+      "src/test/support-validation.test.ts",
+      "src/test/pages-fallback.test.ts"
+    ],
+    "scripts/pages-fallback.mjs": ["src/test/pages-fallback.test.ts"],
+    "public/**": []
+  }
+}

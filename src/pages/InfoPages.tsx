@@ -1,10 +1,10 @@
 // The pages the app stores ask for. Same addresses as the pages of the Approach server (apps/api/public in the app's
 // repository), and their text with the company's details, the terms and the rights added; keep the two in step.
-import InfoPage, { Draft } from "@/components/InfoPage";
+import InfoPage from "@/components/InfoPage";
+import { COMPANY_ADDRESS, COMPANY_NAME, EMAIL } from "@/lib/company";
 
-const EMAIL = "info@approach.live";
 const Mail = () => <a href={`mailto:${EMAIL}`}>{EMAIL}</a>;
-const COMPANY = "Approach LTD, Haim Zion 8, Jerusalem, Israel";
+const COMPANY = `${COMPANY_NAME}, ${COMPANY_ADDRESS}`;
 
 export const TermsPage = () => (
   <InfoPage title="Terms of Use">
@@ -152,7 +152,6 @@ export const PrivacyPage = () => (
       <li>OpenCage, which names the streets of busy places, receives the centre of a square of the map, never the position of a person.</li>
       <li>The company that hosts Approach's server, and the storage that holds its backups.</li>
     </ul>
-    <Draft>the name of the company that hosts the server and its backups, and the countries in which these companies keep data.</Draft>
     <p>Approach shows no advertising, does not follow you across other apps or websites, and sells no data.</p>
 
     <h2>How long it is kept</h2>
@@ -313,9 +312,5 @@ export const DeleteAccountPage = () => (
     <p>
       If you no longer have the app, write to <Mail /> with the phone number of the account.
     </p>
-    <Draft>
-      the form that deletes the account here, with a code sent to your phone number by text message. It runs on Approach's server and is linked here
-      once that server is online.
-    </Draft>
   </InfoPage>
 );

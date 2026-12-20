@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { ChevronDown } from "lucide-react";
 import heroBg from "@/assets/hero-background.jpg";
 import approachLogo from "@/assets/approach-logo-new.png";
+import { APP_URL } from "@/lib/company";
 
 const Hero = () => {
   const ref = useRef<HTMLDivElement>(null);
@@ -80,7 +81,7 @@ const Hero = () => {
             className="rounded-full px-8 py-6 text-base bg-primary hover:bg-primary/90 hover:scale-[1.02] transition-all duration-300 glow-blue"
             asChild
           >
-            <a href="https://myapproach.lovable.app" target="_blank" rel="noopener noreferrer">Get Approach</a>
+            <a href={APP_URL} target="_blank" rel="noopener noreferrer">Get Approach</a>
           </Button>
           <Button
             variant="outline"

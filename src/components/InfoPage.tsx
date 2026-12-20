@@ -32,11 +32,4 @@ const InfoPage = ({ title, children }: InfoPageProps) => {
   );
 };
 
-/** A part of the text that is not final yet. */
-export const Draft = ({ children }: { children: ReactNode }) => (
-  <p className="rounded-lg border border-dashed border-border p-3 text-sm">
-    <strong>PLACEHOLDER:</strong> {children}
-  </p>
-);
-
 export default InfoPage;

@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import approachLogo from "@/assets/approach-logo-new.png";
+import { APP_URL } from "@/lib/company";
 
 interface NavbarProps {
   onOpenInvestor?: () => void;
@@ -69,7 +70,7 @@ const Navbar = ({ onOpenInvestor }: NavbarProps) => {
               size="sm"
               asChild
             >
-              <a href="https://myapproach.lovable.app" target="_blank" rel="noopener noreferrer">Get Approach</a>
+              <a href={APP_URL} target="_blank" rel="noopener noreferrer">Get Approach</a>
             </Button>
           </div>
 
@@ -131,7 +132,7 @@ const Navbar = ({ onOpenInvestor }: NavbarProps) => {
                 className="rounded-full px-10 py-6 text-lg mt-4 bg-primary hover:bg-primary/90 glow-blue"
                 asChild
               >
-                <a href="https://myapproach.lovable.app" target="_blank" rel="noopener noreferrer" onClick={() => setMobileOpen(false)}>Get Approach</a>
+                <a href={APP_URL} target="_blank" rel="noopener noreferrer" onClick={() => setMobileOpen(false)}>Get Approach</a>
               </Button>
             </div>
           </motion.div>

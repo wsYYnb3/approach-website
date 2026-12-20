@@ -2,7 +2,9 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Smartphone, Monitor, Share, PlusSquare, MoreVertical, Download } from "lucide-react";
 
-const APP_URL = "https://myapproach.lovable.app";
+import { APP_URL } from "@/lib/company";
+
+const APP_HOST = new URL(APP_URL).host;
 
 const FinalCTA = () => {
   return (
@@ -90,7 +92,7 @@ const FinalCTA = () => {
               <ol className="space-y-3 text-sm text-muted-foreground">
                 <li className="flex items-start gap-3">
                   <span className="text-xs font-bold text-primary mt-0.5">1</span>
-                  <span>Open <a href={APP_URL} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">myapproach.lovable.app</a> in Safari</span>
+                  <span>Open <a href={APP_URL} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">{APP_HOST}</a> in Safari</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="text-xs font-bold text-primary mt-0.5">2</span>
@@ -112,7 +114,7 @@ const FinalCTA = () => {
               <ol className="space-y-3 text-sm text-muted-foreground">
                 <li className="flex items-start gap-3">
                   <span className="text-xs font-bold text-primary mt-0.5">1</span>
-                  <span>Open <a href={APP_URL} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">myapproach.lovable.app</a> in Chrome</span>
+                  <span>Open <a href={APP_URL} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">{APP_HOST}</a> in Chrome</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="text-xs font-bold text-primary mt-0.5">2</span>
